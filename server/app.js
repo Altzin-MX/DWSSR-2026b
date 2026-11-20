@@ -12,12 +12,12 @@ import morgan from 'morgan';
 import { fileURLToPath } from 'node:url';
 
 // Importar las rutas de la aplicacion
-//var indexRouter = require('./routes/index');
-import indexRouter from '#routes/index.js';
-//var usersRouter = require('./routes/users');
+import homeRouter from '#routes/index.js';
 import usersRouter from '#routes/users.js';
+
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './lib/handlebars.js';
+
 // Importando la configuracion de winston logger
 import logger from './lib/winston.js';
 
@@ -56,7 +56,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Registramos las rutas de la aplicacion
 logger.info('🛣️ Registrando rutas');
-app.use('/', indexRouter);
+app.use('/', homeRouter);
 app.use('/users', usersRouter);
 
 // Capturamos errores 404 y los enviamos al manejador de errores
