@@ -10,7 +10,8 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 // Imports para crear Dirname
 import { fileURLToPath } from 'node:url';
-
+// Importamos la función para agregar rutas a la aplicación
+import { configureHandlebars } from "./lib/handlebars.js";
 // Importar las rutas de la aplicacion
 import { homeRouter, diagRouter } from '#routes/index.js'
 import usersRouter from '#routes/users.js';
@@ -40,6 +41,9 @@ app.use(
     },
   }),
 );
+
+// Agregamos las rutas utilizando la función addRoutes
+addRoutes(app);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
