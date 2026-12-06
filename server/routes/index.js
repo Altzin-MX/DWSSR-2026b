@@ -1,9 +1,10 @@
 import homeRouter from "../modules/home/home.routes.js";
-import diagnosticsRouter from "../modules/diagnostics/diagnostics.routes.js";
-import usersRouter from "../modules/users/users.routes.js";
+import diagnosticsRouter from "../modules/diagnostics/diagnostics.router.js";
+import usersRouter from "../modules/users/users.router.js";
+import getHomeViewModel from '../modules/home/home.service.js';
 
 const domainRoutes = [
-  { basePath: "/", router: homeRouter },
+  { basePath: "/", router: homeRouter, viewModel: getHomeViewModel },
   { basePath: "/users", router: usersRouter },
   {
     basePath: "/",
@@ -12,9 +13,12 @@ const domainRoutes = [
   },
 ];
 
-export function addRoutes(app) {
-  for (const { basePath, router, enabled = true } of domainRoutes) {
-    if (!enabled) continue;
-    app.use(basePath, router);
-  }
+
+export default function addRoutes(app) {
+  domainRoutes
+    .filter(({ enabled = true }) => enabled)
+    .forEach(({ basePath, router }) => {
+      app.use(basePath, router);
+    });
 }
+

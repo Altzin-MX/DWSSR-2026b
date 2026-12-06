@@ -1,8 +1,7 @@
 import getHomeViewModel from './home.service.js';
 
-export default function renderHome(req, res){
-  // Cargando el viewModel
-  const viewModel = getHomeViewModel()
-  // Entregando la vista
-  res.render('index', viewModel)
+export default function renderHome(req, res) {
+  const viewModel = getHomeViewModel();
+
+  res.render('index', viewModel);
 }
