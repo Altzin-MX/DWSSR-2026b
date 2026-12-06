@@ -12,7 +12,7 @@ import morgan from 'morgan';
 import { fileURLToPath } from 'node:url';
 
 // Importar las rutas de la aplicacion
-import homeRouter from '#routes/index.js';
+import { homeRouter, diagRouter } from '#routes/index.js'
 import usersRouter from '#routes/users.js';
 
 // Importando la funcion de configuracion de Hbs
@@ -57,6 +57,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Registramos las rutas de la aplicacion
 logger.info('🛣️ Registrando rutas');
 app.use('/', homeRouter);
+// Se enruta solo si estamos en modo dev
+if (process.env.NODE_ENV !== 'production') {
+  app.use("/", diagRouter);
+}
 app.use('/users', usersRouter);
 
 // Capturamos errores 404 y los enviamos al manejador de errores
