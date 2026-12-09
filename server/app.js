@@ -20,6 +20,8 @@ logger.info('Creando backend');
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
 
+hbs.registerPartials(path.join(__dirname, 'views', 'partials'));
+
 registerViteHelper(hbs);
 
 app.use(morgan('dev', {
